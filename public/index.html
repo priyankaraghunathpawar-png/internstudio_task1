@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Manager</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="app__header">
+      <h1>TO-DO Manager</h1>
+      <p class="app__tagline">Task Manager</p>
+      <div class="user-controls">
+        <div id="user-info" class="user-info hidden">
+          <span id="user-name"></span>
+          <button id="logout-btn" class="btn btn--ghost">Log out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="app__main">
+      <section id="auth-section" class="card auth">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">Log in</button>
+          <button class="tab" data-tab="register">Register</button>
+        </div>
+
+        <form id="login-form" class="form active">
+          <div class="form__row">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" required>
+          </div>
+          <div class="form__row">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required minlength="8">
+          </div>
+          <button class="btn btn--primary" type="submit">Log in</button>
+        </form>
+
+        <form id="register-form" class="form">
+          <div class="form__row">
+            <label for="register-name">Name</label>
+            <input type="text" id="register-name" required minlength="2">
+          </div>
+          <div class="form__row">
+            <label for="register-email">Email</label>
+            <input type="email" id="register-email" required>
+          </div>
+          <div class="form__row">
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" required minlength="8">
+          </div>
+          <button class="btn btn--primary" type="submit">Create account</button>
+        </form>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <section class="card planner">
+          <header class="card__header">
+            <h2>Create task</h2>
+            <p>Capture what matters and set clear priorities.</p>
+          </header>
+          <form id="task-form" class="form active">
+            <input type="hidden" id="task-id">
+            <div class="form__row">
+              <label for="task-title">Title</label>
+              <input type="text" id="task-title" placeholder="Plan sprint retrospective" required maxlength="120">
+            </div>
+            <div class="form__row">
+              <label for="task-description">Description</label>
+              <textarea id="task-description" rows="2" placeholder="Add optional context..."></textarea>
+            </div>
+            <div class="form__split">
+              <div class="form__row">
+                <label for="task-category">Category</label>
+                <input type="text" id="task-category" placeholder="e.g. Work, Personal">
+              </div>
+              <div class="form__row">
+                <label for="task-priority">Priority</label>
+                <select id="task-priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+              <div class="form__row">
+                <label for="task-due-date">Due date</label>
+                <input type="date" id="task-due-date">
+              </div>
+            </div>
+            <div class="form__actions">
+              <button type="submit" class="btn btn--primary" id="task-submit-btn">Add task</button>
+              <button type="button" class="btn btn--ghost hidden" id="task-cancel-btn">Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card tasks">
+          <header class="card__header">
+            <h2>Your tasks</h2>
+            <div class="filters">
+              <select id="filter-category">
+                <option value="">All categories</option>
+              </select>
+              <select id="filter-priority">
+                <option value="">All priorities</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+              <select id="filter-status">
+                <option value="">All statuses</option>
+                <option value="pending">Pending</option>
+                <option value="completed">Completed</option>
+              </select>
+            </div>
+          </header>
+          <ul id="task-list" class="task-list"></ul>
+          <p id="empty-state" class="empty-state hidden">No tasks yet. Add your first task to get started.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
+
